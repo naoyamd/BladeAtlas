@@ -1,0 +1,44 @@
+---
+name: Bug report
+description: Report a reproducible geometry, mesh, exporter, or CLI defect.
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Please remove proprietary geometry, solver data, and credentials
+        before posting.
+  - type: textarea
+    id: description
+    attributes:
+      label: Problem
+      description: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction
+      description: >-
+        Include the command, minimal TOML/recipe details, and case_id where
+        possible.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: BladeAtlas version or commit
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Python and operating system
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output
+      render: shell

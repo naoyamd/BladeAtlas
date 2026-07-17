@@ -1,0 +1,106 @@
+[study]
+baseline = "rotor67"
+n_cases = 16
+seed = 6701
+candidate_pool_factor = 12
+max_rejection_fraction = 0.70
+
+[resolution]
+n_span = 17
+n_chord = 49
+n_thickness = 4
+
+[output]
+formats = ["npz", "stl", "vtu", "msh", "inp", "bdf", "csv"]
+
+# Positive multipliers are varied around the exact neutral value 1.0.
+[parameters.chord_scale_root]
+lower = 0.92
+upper = 1.08
+baseline = 1.0
+
+[parameters.chord_scale_mid]
+lower = 0.90
+upper = 1.10
+baseline = 1.0
+
+[parameters.chord_scale_tip]
+lower = 0.90
+upper = 1.10
+baseline = 1.0
+
+[parameters.thickness_scale_root]
+lower = 0.88
+upper = 1.12
+baseline = 1.0
+
+[parameters.thickness_scale_mid]
+lower = 0.85
+upper = 1.15
+baseline = 1.0
+
+[parameters.thickness_scale_tip]
+lower = 0.85
+upper = 1.15
+baseline = 1.0
+
+[parameters.camber_scale_root]
+lower = 0.90
+upper = 1.10
+baseline = 1.0
+
+[parameters.camber_scale_mid]
+lower = 0.85
+upper = 1.15
+baseline = 1.0
+
+[parameters.camber_scale_tip]
+lower = 0.85
+upper = 1.15
+baseline = 1.0
+
+# Twist values are additive degrees; sweep/lean are fractions of local chord.
+[parameters.twist_delta_root_deg]
+lower = -2.0
+upper = 2.0
+baseline = 0.0
+
+[parameters.twist_delta_mid_deg]
+lower = -3.0
+upper = 3.0
+baseline = 0.0
+
+[parameters.twist_delta_tip_deg]
+lower = -4.0
+upper = 4.0
+baseline = 0.0
+
+[parameters.sweep_mid_chord]
+lower = -0.04
+upper = 0.04
+baseline = 0.0
+
+[parameters.sweep_tip_chord]
+lower = -0.08
+upper = 0.08
+baseline = 0.0
+
+[parameters.lean_mid_chord]
+lower = -0.04
+upper = 0.04
+baseline = 0.0
+
+[parameters.lean_tip_chord]
+lower = -0.08
+upper = 0.08
+baseline = 0.0
+
+[parameters.leading_edge_thickness_scale]
+lower = 0.80
+upper = 1.20
+baseline = 1.0
+
+[parameters.trailing_edge_thickness_scale]
+lower = 0.80
+upper = 1.20
+baseline = 1.0

@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bladeatlas"
+version = "0.1.0"
+description = "Reproducible design-space-filling turbomachinery blade geometry generator"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+authors = [{ name = "BladeAtlas contributors" }]
+keywords = [
+  "turbomachinery",
+  "NASA Rotor 67",
+  "design of experiments",
+  "surrogate modeling",
+  "CFD",
+  "finite element analysis",
+]
+dependencies = ["numpy>=1.26"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Scientific/Engineering",
+]
+
+[project.urls]
+Homepage = "https://github.com/naoyamd/BladeAtlas"
+Repository = "https://github.com/naoyamd/BladeAtlas.git"
+Issues = "https://github.com/naoyamd/BladeAtlas/issues"
+Documentation = "https://github.com/naoyamd/BladeAtlas/tree/main/docs"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5"]
+
+[project.scripts]
+bladeatlas = "turbinebladegen.cli:main"
+tbg = "turbinebladegen.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+turbinebladegen = ["data/*.json", "data/*.csv"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]

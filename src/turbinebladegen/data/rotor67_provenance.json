@@ -1,0 +1,35 @@
+{
+  "source": {
+    "title": "Laser Anemometer Measurements in a Transonic Axial-Flow Fan Rotor",
+    "report": "NASA-TP-2879",
+    "document_id": "19900001929",
+    "url": "https://ntrs.nasa.gov/api/citations/19900001929/downloads/19900001929.pdf",
+    "pdf_bytes": 4914446,
+    "pdf_sha256": "f570c4213ea27d221d5e6fd9bf3384ce79088b82894986f38ff644d8b060d2e1",
+    "table": "Table I",
+    "pdf_pages": {
+      "description": 22,
+      "surface_1": 23,
+      "surface_14": 36
+    }
+  },
+  "rights": {
+    "distribution_limits": "Public",
+    "copyright": "Work of the US Gov. Public Use Permitted.",
+    "license_identifier": "LicenseRef-US-Government-Work-Public-Use-Permitted",
+    "ntrs_record": "https://ntrs.nasa.gov/citations/19900001929"
+  },
+  "transcription": {
+    "method": "PDF table rendered at high resolution; embedded OCR discrepancies manually checked against the page image",
+    "retained_precision": "five printed decimal places",
+    "records": 490,
+    "columns_used": ["Z", "R", "THSP1", "THSP2"],
+    "edge_circle_records": 28,
+    "note": "NASA's legacy formatted-ASCII magnetic-media files are not attached to the public NTRS record."
+  },
+  "shape_state": {
+    "kind": "design-speed hot aerodynamic shape",
+    "surface_14": "casing reference surface",
+    "physical_tip_rule": "offset 0.1016 cm inward along the casing meridional normal"
+  }
+}

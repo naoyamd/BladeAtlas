@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use BladeAtlas, cite this software and NASA TP-2879 for Rotor 67 data."
+title: "BladeAtlas"
+type: software
+version: 0.1.0
+date-released: 2026-07-17
+license: MIT
+authors:
+  - name: "naoyamd"
+repository-code: "https://github.com/naoyamd/BladeAtlas"
+url: "https://github.com/naoyamd/BladeAtlas"
+preferred-citation:
+  type: software
+  title: "BladeAtlas: reproducible design-space-filling blade generation"
+  authors:
+    - name: "naoyamd"
+  version: 0.1.0
+  url: "https://github.com/naoyamd/BladeAtlas"
+references:
+  - type: report
+    title: "Laser Anemometer Measurements in a Transonic Axial-Flow Fan Rotor"
+    authors:
+      - family-names: Strazisar
+        given-names: Anthony J.
+      - family-names: Wood
+        given-names: Jerry R.
+      - family-names: Hathaway
+        given-names: Michael D.
+      - family-names: Suder
+        given-names: Kenneth L.
+    year: 1989
+    institution:
+      name: "NASA Lewis Research Center"
+    number: "NASA-TP-2879"
+    url: "https://ntrs.nasa.gov/citations/19900001929"
