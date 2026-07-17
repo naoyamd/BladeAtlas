@@ -36,6 +36,11 @@ def test_exported_stl_and_solver_files_have_expected_counts(tmp_path) -> None:
     assert transfer["solver_profiles"]["cfd_meshing"]["fluid_volume_generated"] is False
     root = next(item for item in transfer["boundaries"] if item["boundary_id"] == 101)
     assert root["abaqus_face_surface"] == "FACE_ROOT_CLAMP"
+    assert root["abaqus_face_element_sets"]
+    assert all(
+        item["pressure_label"].startswith("P")
+        for item in root["abaqus_face_element_sets"]
+    )
     assert root["nastran_set1_id"] == 101
     assert (tmp_path / "structure_volume.vtu").is_file()
     assert (tmp_path / "structure_boundary.vtu").is_file()

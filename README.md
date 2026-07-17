@@ -21,6 +21,9 @@ NASA Rotor 67 を基準に、サロゲートモデル学習用の多様なター
 - root、tip、surface 1/2、leading/trailing edge の生成時トポロジに基づく境界タグ
 - `recipe.json` だけから同一形状・同一メッシュを再構成するCLI
 - 任意の同形式断面JSONを読み込めるため、他の圧縮機・タービン翼へ交換可能
+- campaign監査、決定論的train/validation/test分割、solver-neutral解析台帳
+- 物理タグからANSYS Named Selection／Abaqus・CalculiX setへ解決するreview-gated境界条件
+- 結果JSON検証、失敗を保持したlong table、サロゲート学習用wide table生成
 
 ```mermaid
 flowchart LR
@@ -154,6 +157,20 @@ study/
 - サロゲート学習: `design_matrix.csv` を入力因子、解析結果を教師値としてcase_idでjoinします。メッシュ依存の場データには同じ解像度／トポロジの `geometry.npz` が使えます。
 
 詳しい仮定と論文記載例は [methodology](docs/methodology.md)、[analysis workflows](docs/analysis_workflows.md)、[ANSYS workflow](docs/ansys_workflow.md) にあります。
+
+## 研究キャンペーンを解析へつなぐ
+
+```powershell
+bladeatlas audit output\rotor67_study --deep --output output\audit
+bladeatlas split output\rotor67_study --output output\split.csv --method maximin
+bladeatlas validate-analysis examples\ansys_static_analysis.toml
+bladeatlas plan-analysis output\rotor67_study `
+  examples\ansys_static_analysis.toml `
+  --split-file output\split.csv `
+  --output output\ansys_plan
+```
+
+境界条件が有効なら、各解析ケースへ `boundary_conditions.resolved.json`、ANSYS Mechanicalスクリプト、Abaqus／CalculiX include、review checklistを生成します。スクリプトはNamed Selectionや重複を事前検査し、solveは開始しません。設定法と安全境界は [境界条件の半自動化](docs/boundary_conditions.md) を参照してください。
 
 ## Rotor 67の出典と権利
 

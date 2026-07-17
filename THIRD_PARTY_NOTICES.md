@@ -31,3 +31,12 @@ disk, fillet, material, residual stress, or cold-to-hot deformation model.
 Gmsh is not linked, imported, or redistributed. The project only writes the
 documented MSH exchange format. Users who independently run Gmsh must comply
 with its own license. Commercial CAD/meshing assets are not bundled.
+
+## Solver interoperability references
+
+The generated ANSYS Mechanical, Abaqus, and CalculiX adapter files use public
+input keywords or documented scripting API names. No solver executable,
+library, documentation text, example model, logo, or other proprietary asset is
+copied or redistributed. Users must obtain and license commercial solvers
+independently. Solver names are used only to describe interoperability; no
+vendor has reviewed or endorsed BladeAtlas.

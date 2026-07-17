@@ -297,6 +297,7 @@ def write_solver_transfer_manifest(
     target = Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)
     requested = set(formats)
+    face_groups = _abaqus_boundary_face_groups(mesh) if "inp" in requested else {}
     files: dict[str, dict[str, object]] = {}
     if "inp" in requested:
         files["abaqus_inp"] = {
@@ -352,6 +353,18 @@ def write_solver_transfer_manifest(
                 {
                     "abaqus_node_set": name.upper(),
                     "abaqus_face_surface": f"FACE_{name.upper()}",
+                    "abaqus_face_element_sets": [
+                        {
+                            "element_set": f"FACE_{name.upper()}_S{face_number}",
+                            "face_label": f"S{face_number}",
+                            "pressure_label": f"P{face_number}",
+                            "element_count": len(element_ids),
+                        }
+                        for face_number, element_ids in sorted(
+                            face_groups[identifier].items()
+                        )
+                        if element_ids
+                    ],
                 }
             )
         if "bdf" in requested:

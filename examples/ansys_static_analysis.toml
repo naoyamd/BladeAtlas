@@ -1,0 +1,59 @@
+# Review-gated structural-analysis plan for the generated Rotor 67 solid mesh.
+# This file does not assign a material, rotational body load, or solve command.
+
+[analysis]
+name = "rotor67-static-structural"
+solver = "ansys-mechanical"
+analysis_type = "static_structural"
+mesh_level = "bladeatlas-generated-c3d4"
+input_file = "geometry/structure.inp"
+
+[conditions]
+material_id = "REPLACE_WITH_TRACEABLE_MATERIAL_ID"
+rotation_speed_rpm = 16043.0
+centrifugal_load_automation = false
+prestress = false
+root_model = "idealized_hub_cut"
+
+[[boundary_conditions]]
+name = "clamped_root"
+kind = "fixed_support"
+target = "root_clamp"
+description = "Idealized fixed hub-cut boundary; review against the research question."
+
+# Surface 1 is not inherently the pressure or suction side. Enable only after
+# establishing and documenting the aerodynamic convention for the case.
+[[boundary_conditions]]
+name = "illustrative_surface_pressure"
+kind = "pressure"
+target = "surface_1"
+value = 25.0
+unit = "kPa"
+normal_direction = "inward"
+enabled = false
+description = "Illustrative constant pressure only; not a Rotor 67 operating point."
+
+[execution]
+# Preparation-only. Add a tokenized adapter command after validating it locally.
+command = []
+working_directory = "{run_dir}"
+
+[scheduler]
+time = "02:00:00"
+cpus_per_task = 4
+memory = "16G"
+
+[[outputs]]
+name = "maximum_von_mises_stress"
+unit = "Pa"
+description = "Maximum equivalent stress over the blade solid"
+
+[[outputs]]
+name = "maximum_total_deformation"
+unit = "m"
+description = "Maximum total deformation over the blade solid"
+
+[[outputs]]
+name = "mass"
+unit = "kg"
+description = "Model mass after material assignment"

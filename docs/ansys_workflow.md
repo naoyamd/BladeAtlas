@@ -23,6 +23,21 @@ Workbenchでは次の順序で扱います。
 6. 回転体解析では回転速度、遠心荷重、prestress、座標軸を別の解析条件として明示する。
 7. メッシュ収束を確認する。本出力は一次tetraの受け渡しメッシュで、最終精度を保証する専用ANSYSメッシュではない。
 
+## 境界条件bundleを使う
+
+`examples/ansys_static_analysis.toml` のように `[[boundary_conditions]]` を定義して `plan-analysis` を実行すると、ケースごとに `apply_boundary_conditions_mechanical.py` と `boundary_review.md` が生成されます。
+
+```powershell
+bladeatlas validate-analysis examples\ansys_static_analysis.toml
+bladeatlas plan-analysis output\rotor67_study `
+  examples\ansys_static_analysis.toml `
+  --output output\ansys_plan
+```
+
+MechanicalのScriptingペインでケースのスクリプトを実行する前に、External Modelがplanでhash固定された `structure.inp` を読み込んでいること、Nodal/Face Componentsが処理済みであること、解析が一つだけであることを確認します。スクリプトは欠落・重複Named Selection、同名条件、複数analysisを検出すると停止し、solveは呼びません。
+
+圧力の正負、局所座標、遠心荷重、prestressは形状タグだけから安全に推測できません。詳細は [境界条件の半自動化](boundary_conditions.md) を参照してください。
+
 `geometry/structure.bdf` もExternal Modelの代替入力です。CTETRA、PSOLID、SET1を持つ標準的なNastran Bulk Dataですが、`MAT1 1` はインポート成立確認用のゼロ密度ダミーです。解析前に必ず実材料へ置き換えてください。BDFでは文字列の境界名が標準化されていないため、SET1 IDと名称の対応は `solver_transfer.json` を正とします。
 
 ### CDBを直接生成しない理由
